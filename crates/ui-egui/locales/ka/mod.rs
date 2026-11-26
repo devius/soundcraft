@@ -214,6 +214,7 @@ pub(super) fn translate(source: &str) -> Option<&'static str> {
             "რენდერი და AudioSuite-ის დამუშავება ბოლომდე სრულდება, სანამ ბრძანება შედეგს დააბრუნებს."
         }
         "Reopen the audio devices with these settings" => "აუდიომოწყობილობების ხელახლა გახსნა ამ პარამეტრებით",
+        "Report a problem" => "პრობლემის შეტყობინება",
         "Reset" => "ჩამოყრა",
         "Reverse the order" => "რიგის შებრუნება",
         "Revert" => "წინა ვერსიაზე დაბრუნება",
@@ -284,6 +285,7 @@ pub(super) fn translate(source: &str) -> Option<&'static str> {
         "Transpose" => "ტრანსპოზიცია",
         "Unknown label" => "უცნობი იარლიყი",
         "Update check is not supported in the web browser." => "განახლებების შემოწმება ვებბრაუზერში მხარდაჭერილი არ არის.",
+        "Updated by ArtCraft Launcher." => "აპს ArtCraft Launcher აახლებს.",
         "Use" => "გამოყენება",
         "User presets need the desktop app." => "მომხმარებლის პრესეტებს დესკტოპის აპლიკაცია სჭირდება.",
         "Uses the edit selection." => "იყენებს რედაქტირების მონიშნულს.",
@@ -2166,7 +2168,8 @@ error_templates! {
     "`{name}` has no parameter(s): {list}" => "`{name}`: ასეთი პარამეტრი(ები) არ არსებობს: {list}",
     "`{name}` is not a Video track" => "`{name}` არ არის ვიდეო ტრეკი",
     "`{name}` is not a built-in instrument" => "`{name}` არ არის ჩაშენებული ინსტრუმენტი",
-    "`{name}` is used by {n} clip{plural} on the timeline; pass `with_clips: true` to remove them too" => "`{name}` გამოიყენება დროის ხაზის {n} კლიპში; მათი წასაშლელადაც გადაეცით `with_clips: true`{plural}",
+    "`{name}` is used by {n} clip on the timeline; pass `with_clips: true` to remove them too" => "`{name}` გამოიყენება დროის ხაზის {n} კლიპში; მათი წასაშლელადაც გადაეცით `with_clips: true`",
+    "`{name}` is used by {n} clips on the timeline; pass `with_clips: true` to remove them too" => "`{name}` გამოიყენება დროის ხაზის {n} კლიპში; მათი წასაშლელადაც გადაეცით `with_clips: true`",
     "a bus named `{name}` exists" => "ბუსი სახელით `{name}` უკვე არსებობს",
     "a group named `{name}` already exists" => "ჯგუფი სახელით `{name}` უკვე არსებობს",
     "a group needs at least one track" => "ჯგუფს სჭირდება მინიმუმ ერთი ტრეკი",
