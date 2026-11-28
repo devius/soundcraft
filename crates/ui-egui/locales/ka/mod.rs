@@ -324,12 +324,8 @@ pub(super) fn translate(source: &str) -> Option<&'static str> {
         "The audio settings were changed outside this window; your unapplied changes were replaced." => {
             "აუდიოს პარამეტრები ამ ფანჯრის გარეთ შეიცვალა; თქვენი გამოუყენებელი ცვლილებები ჩანაცვლდა."
         }
-        "The device allows {}–{} samples; it runs at its default buffer." => {
-            "მოწყობილობა {}–{} სემპლს იღებს; ის ნაგულისხმევი ბუფერით მუშაობს."
-        }
-        "The device did not take {} samples; it runs at its default buffer." => {
-            "მოწყობილობამ {} სემპლი არ მიიღო; ის ნაგულისხმევი ბუფერით მუშაობს."
-        }
+        "The device allows {}–{} samples; it runs at its default buffer." => "მოწყობილობა {}–{} სემპლს იღებს; ის ნაგულისხმევი ბუფერით მუშაობს.",
+        "The device did not take {} samples; it runs at its default buffer." => "მოწყობილობამ {} სემპლი არ მიიღო; ის ნაგულისხმევი ბუფერით მუშაობს.",
         "The device runs only at {} samples." => "მოწყობილობა მხოლოდ {} სემპლით მუშაობს.",
         "The device runs at {} samples, not {}." => "მოწყობილობა {} სემპლით მუშაობს და არა {} სემპლით.",
         "The device allows {}–{} samples; it runs at its default buffer, {} samples." => {
