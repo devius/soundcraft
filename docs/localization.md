@@ -152,9 +152,11 @@ CRAFT_I18N_DIR=$PWD/../craft-i18n cargo run --release -p soundcraft
 The build embeds the catalogs of each locale that has a `soundcraft.tsv`, with that locale's
 `common.tsv`. SoundCraft's own catalogs answer first; craft-i18n fills the strings and engine errors
 they lack; the rest show in English. It adds no language to the menu. Without the variable the build
-has SoundCraft's own catalogs only. CI and releases check out the commit in
+has SoundCraft's own catalogs only. The shared workflows (the gate, releases, the
+unsigned nightly, SonarCloud, FreeBSD and Windows Arm64) check out the commit in
 [`craft-i18n.rev`](../craft-i18n.rev) and set `CRAFT_I18N_REQUIRED=1`, which makes a missing checkout
-a build error.
+a build error. `smoke.yml`, `nightly-build.yml` and the Nix build do not, so they build without the
+shared catalogs.
 
 SoundCraft has not cut over (roadmap stage 3d): its own catalogs stay in this repository, and the
 zh-Hans TSV is the pre-cutover file the sync script consumes, so a later migration only moves data.

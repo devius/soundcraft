@@ -24,7 +24,7 @@ neither: ≈ 25–40 h, or ship Arabic/Hindi menus-only), the remaining catalogs
 translation each), the Japanese/Korean font faces, and native-speaker review (human).
 
 Open work: completing the French catalog (strings it lacks come from storytold/craft-i18n
-in a build with `CRAFT_I18N_DIR`, once the pinned commit has them), PR #141 (bundled multilingual font fallbacks), issue #67 (Ukrainian).
+in a build with `CRAFT_I18N_DIR`, once the pinned commit has a `fr/soundcraft.tsv`), PR #141 (bundled multilingual font fallbacks), issue #67 (Ukrainian).
 
 | Language | Code | UI strings translated | Dialogs / tooltips / help | Script support | Native review | Status | Est. to full (h) | In Pro Tools |
 |---|---|---|---|---|---|---|---:|---|

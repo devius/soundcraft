@@ -297,7 +297,13 @@ fn error_text_in(shared: &I18n, language: Language, message: &str, depth: usize)
     let nested = |name: &str, value: &str| (name == "why" && depth < MAX_ERROR_DEPTH).then(|| error_text_in(shared, language, value, depth + 1));
     let Some((_, translation, captures)) = best else {
         let Some(lang) = shared.from_code(language.id()) else { return message.to_owned() };
-        return shared.message_with(lang, message, &|_, name, value| {
+        return shared.message_with(lang, message, &|_, key, value| {
+            // As in `match_template` and `fill_captures`: the name is without its format spec, and
+            // Czech takes no English plural "s".
+            let name = key.split(':').next().unwrap_or_default();
+            if language == Language::Czech && name == "plural" && value == "s" {
+                return Some(String::new());
+            }
             Some(nested(name, value).unwrap_or_else(|| {
                 let fraction = FRACTION_FIELDS.contains(&name) && value.parse::<f64>().is_ok();
                 if fraction { language.localize_decimal(value) } else { value.to_owned() }

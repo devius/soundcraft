@@ -28,13 +28,15 @@ mod tests {
             "\tAppearance\tOutra\n\tVellum app\tDo app\n\
              @msg\tselect a clip\tOUTRA\n\
              @msg\tVellum {name} broke; {why}\tVellum {name} quebrou; {why}\n\
-             @msg\tVellum at {ratio} times\tVellum a {ratio} vezes\n",
+             @msg\tVellum at {ratio} times\tVellum a {ratio} vezes\n\
+             @msg\tVellum took {secs:.1} s: {why:?}\tVellum levou {secs:.1} s: {why:?}\n",
         ),
+        ("cs", "", "@msg\tVellum {n} clip{plural} left\tVellum zbývá klipů: {n}{plural}\n"),
         ("zh-hans", "", "\tVellum app\t仅共享\n"),
     ];
 
     fn table() -> I18n {
-        let (catalogs, problems) = I18n::new(TABLE, &["pt-br", "zh-hans"]);
+        let (catalogs, problems) = I18n::new(TABLE, &["pt-br", "cs", "zh-hans"]);
         assert!(problems.is_empty(), "{problems:?}");
         assert_eq!(catalogs.check_all(), Vec::<String>::new());
         catalogs
@@ -64,6 +66,9 @@ mod tests {
         let wrapped = say("Vellum select a clip broke; select a clip");
         assert_eq!(wrapped, format!("Vellum select a clip quebrou; {own}"));
         assert_eq!(say("Vellum at 1.5 times"), "Vellum a 1,5 vezes");
+        // A format spec in the row's placeholder changes none of this.
+        assert_eq!(say("Vellum took 2.5 s: select a clip"), format!("Vellum levou 2,5 s: {own}"));
+        assert_eq!(error_text_in(&shared, Language::Czech, "Vellum 3 clips left", 0), "Vellum zbývá klipů: 3");
         // The own wrapper template reaches a shared message inside it.
         assert!(say("unsupported: Vellum at 2.5 times").ends_with("Vellum a 2,5 vezes"));
         assert_eq!(say("Vellum nowhere"), "Vellum nowhere");
